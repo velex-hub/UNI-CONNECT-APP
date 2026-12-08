@@ -1,0 +1,8 @@
+# Never upload secrets or local-only files to Vercel.
+.env
+.env.*
+media
+node_modules
+.next
+tests
+test.env

@@ -41,3 +41,18 @@ example
 # generated native folders
 /ios
 /android
+
+# local env files
+.env
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+
+# Firebase config
+google-services.json
+GoogleService-Info.plist

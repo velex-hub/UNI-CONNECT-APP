@@ -1,56 +1,32 @@
-# Welcome to your Expo app 👋
+# Campus Connect
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A Velex Group app that brings campus news, events, opportunities, student articles, a marketplace and media from Kenyan universities into one place.
 
-## Get started
+- `src/` — the phone app (Expo SDK 58, Expo Router)
+- `admin/` — the dashboard and API (Payload CMS on Next.js, deployed to Vercel, data in Neon Postgres)
+- `docs/` — the brief, architecture notes and design reference screenshots
 
-1. Install dependencies
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run the app (demo mode)
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Without a `.env` file the app runs in **demo mode**: you're signed in as a demo student and see built-in sample content. Copy `.env.example` to `.env` and fill it in to use real sign-in and live data.
 
-### Other setup steps
+Native features (sign-in with Google, notifications, photo picker) need a development build made with EAS: `npm run build:android:dev`. Never build locally.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Run the dashboard
 
-## Learn more
+```bash
+cd admin
+cp .env.example .env   # fill in DATABASE_URL, PAYLOAD_SECRET, CLERK_SECRET_KEY
+npm install
+npm run dev            # http://localhost:3000/admin
+npm run seed           # adds the list of Kenyan universities
+```
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The first admin account you create becomes the super admin.
