@@ -1,0 +1,25 @@
+# Files left out of Expo cloud builds. When this file exists Expo uses it
+# instead of .gitignore, so the usual exclusions are repeated here.
+
+# Dependencies and build output
+node_modules/
+.expo/
+dist/
+web-build/
+/ios
+/android
+
+# Secrets and local settings (EAS reads app settings from its own environment)
+.env
+.env*.local
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+.vercel
+
+# Not part of the phone app
+admin/
+docs/
+.claude/
