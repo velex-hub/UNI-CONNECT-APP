@@ -1,0 +1,25 @@
+# Every push to main sends the new app code to installed preview (APK) builds
+# as an over-the-air update. Needs the GitHub repo linked to the Expo project
+# (expo.dev → campus-connect → Project settings → GitHub).
+#
+# Only JavaScript changes travel this way. After adding a package with native
+# code, make a new APK instead: npm run build:android:preview
+name: Update preview app
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - 'app.json'
+      - 'package.json'
+
+jobs:
+  publish_update:
+    name: Publish update to preview channel
+    type: update
+    environment: preview
+    params:
+      channel: preview
+      platform: android

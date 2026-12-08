@@ -75,7 +75,9 @@
       }
     },
     "updates": {
-      "url": "https://u.expo.dev/74870a21-0dd1-4896-94e1-d1be043c3eb6"
+      "url": "https://u.expo.dev/74870a21-0dd1-4896-94e1-d1be043c3eb6",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 3000
     }
   }
 }
