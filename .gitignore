@@ -56,3 +56,6 @@ example
 # Firebase config
 google-services.json
 GoogleService-Info.plist
+
+# Vercel link (local only)
+.vercel
